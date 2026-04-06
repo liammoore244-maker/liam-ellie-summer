@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liam & Ellie's Summer 2026 🏔️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Petit+Formal+Script&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --slate: #3d4550;
+    --slate-dark: #2a3038;
+    --slate-mid: #4f5a67;
+    --slate-light: #6b7888;
+    --slate-pale: #8e9aaa;
+    --bg: #1e2228;
+    --bg-card: #272d35;
+    --bg-card2: #2f3640;
+    --moss: #6b7c5e;
+    --moss-light: #8a9e78;
+    --moss-pale: #b5c4a4;
+    --cedar: #8c5e3c;
+    --cedar-light: #a97245;
+    --cedar-pale: #c9956a;
+    --stone: #c4b8aa;
+    --stone-light: #dcd4c8;
+    --gold: #c9a96e;
+    --gold-pale: #e2cfa0;
+    --blush: #c97a7a;
+    --sky: #7fa8c9;
+    --cream: #f0ebe3;
+    --text: #e8e2da;
+    --text-muted: #a8a09a;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 80%, rgba(107,124,94,0.18) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 20%, rgba(140,94,60,0.12) 0%, transparent 55%),
+      radial-gradient(ellipse at 50% 50%, rgba(127,168,201,0.06) 0%, transparent 70%),
+      linear-gradient(160deg, #1a1f26 0%, #232a32 40%, #1e2530 100%);
+    z-index: 0;
+  }
+
+  /* SVG mountain silhouette */
+  .mountain-bg {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 55%;
+    z-index: 1;
+    opacity: 0.22;
+  }
+
+  .hero-content { position: relative; z-index: 2; }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(0.9rem, 2vw, 1.15rem);
+    color: var(--moss-pale);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s ease forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--cream);
+    text-shadow: 0 2px 40px rgba(0,0,0,0.5);
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s ease forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-pale);
+  }
+
+  .hero-script {
+    font-family: 'Petit Formal Script', cursive;
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    color: var(--cedar-pale);
+    margin: 0.6rem 0 1.4rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.6s ease forwards;
+  }
+
+  .hero-dates {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    color: var(--stone);
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s ease forwards;
+  }
+
+  .hero-divider {
+    width: 80px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 1.8rem auto;
+    opacity: 0;
+    animation: fadeUp 0.8s 1s ease forwards;
+  }
+
+  .hero-nav {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.2s ease forwards;
+  }
+
+  .nav-btn {
+    padding: 0.6rem 1.4rem;
+    border: 1px solid rgba(196,184,170,0.3);
+    border-radius: 50px;
+    background: rgba(255,255,255,0.04);
+    color: var(--stone-light);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .nav-btn:hover {
+    background: rgba(201,169,110,0.15);
+    border-color: var(--gold);
+    color: var(--gold-pale);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    padding: 5rem 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--moss-light);
+    margin-bottom: 0.6rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold-pale);
+  }
+
+  .section-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 2.5rem;
+    max-width: 580px;
+  }
+
+  .section-divider {
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 1rem 0 2.5rem;
+  }
+
+  /* ─── CALENDAR ─── */
+  .calendar-section { padding-top: 2rem; }
+
+  .calendar-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .month-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius);
+    padding: 0.5rem 1rem;
+  }
+
+  .month-nav button {
+    background: none;
+    border: none;
+    color: var(--stone);
+    cursor: pointer;
+    font-size: 1.1rem;
+    line-height: 1;
+    padding: 0.2rem 0.4rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+  }
+  .month-nav button:hover { background: rgba(255,255,255,0.08); color: var(--gold); }
+
+  #monthLabel {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--cream);
+    min-width: 160px;
+    text-align: center;
+  }
+
+  .category-legend {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-left: auto;
+  }
+
+  .cat-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 50px;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    border: 1px solid;
+    cursor: default;
+    user-select: none;
+  }
+
+  .cat-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 16px;
+    padding: 3px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .cal-header {
+    text-align: center;
+    padding: 0.6rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--slate-pale);
+    font-weight: 500;
+  }
+
+  .cal-day {
+    background: var(--bg-card);
+    border-radius: 10px;
+    min-height: 90px;
+    padding: 0.45rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .cal-day:hover { background: var(--bg-card2); transform: scale(1.02); z-index: 2; }
+  .cal-day.empty { background: transparent; cursor: default; }
+  .cal-day.empty:hover { transform: none; }
+  .cal-day.today { border: 1px solid var(--gold); }
+  .cal-day.past { opacity: 0.45; }
+
+  .day-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--stone);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .cal-day.today .day-num { color: var(--gold); }
+
+  .event-chip {
+    display: block;
+    font-size: 0.6rem;
+    padding: 0.18rem 0.4rem;
+    border-radius: 4px;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+
+  .add-icon {
+    position: absolute;
+    bottom: 5px; right: 6px;
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.12);
+    line-height: 1;
+    transition: all 0.2s;
+  }
+  .cal-day:hover .add-icon { color: rgba(201,169,110,0.5); }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(6px);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--bg-card2);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    animation: slideUp 0.3s ease;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .modal h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+
+  .modal label {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 0.4rem;
+    margin-top: 1rem;
+  }
+
+  .modal input, .modal textarea, .modal select {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .modal input:focus, .modal textarea:focus, .modal select:focus {
+    border-color: var(--gold);
+  }
+  .modal select option { background: var(--bg-card2); }
+  .modal input[type="date"] {
+    color-scheme: dark;
+  }
+  .modal textarea { height: 80px; resize: vertical; }
+
+  .modal-btns {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .btn-primary {
+    flex: 1;
+    padding: 0.7rem;
+    background: linear-gradient(135deg, var(--cedar), var(--cedar-light));
+    border: none;
+    border-radius: 8px;
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  .btn-cancel {
+    padding: 0.7rem 1.2rem;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-cancel:hover { border-color: rgba(255,255,255,0.3); color: var(--text); }
+
+  /* events list below modal */
+  #modalEventList { margin-top: 1rem; }
+  .event-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.85rem;
+  }
+  .event-item-name { flex: 1; color: var(--text); }
+  .event-item-cat { font-size: 0.7rem; color: var(--text-muted); }
+  .event-delete {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0.1rem 0.3rem;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .event-delete:hover { color: var(--blush); background: rgba(201,122,122,0.12); }
+
+  /* ─── ADVENTURES MENU ─── */
+  .adventures-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .adventure-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.25s;
+  }
+  .adventure-card:hover {
+    border-color: rgba(201,169,110,0.25);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+  }
+
+  .card-header {
+    padding: 1.2rem 1.4rem 0.8rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .card-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 0.2rem;
+  }
+
+  .card-meta {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .card-body { padding: 0 1.4rem 1rem; }
+
+  .card-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.98rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 0.9rem;
+    font-style: italic;
+  }
+
+  .card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .detail-row {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    font-size: 0.8rem;
+  }
+
+  .detail-label {
+    color: var(--stone);
+    min-width: 70px;
+    flex-shrink: 0;
+    font-weight: 500;
+  }
+
+  .detail-val { color: var(--text); line-height: 1.4; }
+
+  .deadline-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.9rem;
+  }
+  .deadline-urgent { background: rgba(201,122,122,0.15); border: 1px solid rgba(201,122,122,0.35); color: var(--blush); }
+  .deadline-soon   { background: rgba(201,169,110,0.12); border: 1px solid rgba(201,169,110,0.3);  color: var(--gold); }
+  .deadline-ok     { background: rgba(107,124,94,0.15);  border: 1px solid rgba(107,124,94,0.35);  color: var(--moss-pale); }
+  .deadline-open   { background: rgba(127,168,201,0.12); border: 1px solid rgba(127,168,201,0.3);  color: var(--sky); }
+
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    color: var(--stone-light);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .card-link:hover {
+    background: rgba(201,169,110,0.12);
+    border-color: var(--gold);
+    color: var(--gold-pale);
+  }
+
+  /* category filters */
+  .filter-bar {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .filter-btn {
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: transparent;
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: rgba(201,169,110,0.15);
+    border-color: var(--gold);
+    color: var(--gold-pale);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 3rem 1rem 2rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  footer .footer-script {
+    font-family: 'Petit Formal Script', cursive;
+    font-size: 1.8rem;
+    color: var(--cedar-pale);
+    margin-bottom: 0.5rem;
+  }
+  footer p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  /* ─── MISC ─── */
+  .full-bleed {
+    background: rgba(255,255,255,0.02);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .tip-banner {
+    background: rgba(107,124,94,0.12);
+    border: 1px solid rgba(107,124,94,0.3);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 2rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    font-size: 0.85rem;
+    color: var(--moss-pale);
+    line-height: 1.5;
+  }
+  .tip-banner strong { color: var(--moss-light); }
+
+  /* responsive */
+  @media (max-width: 600px) {
+    .cal-day { min-height: 65px; }
+    .event-chip { display: none; }
+    .category-legend { display: none; }
+    .adventures-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <svg class="mountain-bg" viewBox="0 0 1440 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
+    <polygon points="0,400 120,220 200,310 320,150 420,280 520,100 620,230 700,80 780,200 880,50 980,190 1080,120 1180,250 1300,90 1440,210 1440,400" fill="#6b7c5e" opacity="0.6"/>
+    <polygon points="0,400 80,280 180,350 300,200 400,300 500,160 600,260 700,140 800,240 900,100 1000,220 1120,170 1240,280 1360,150 1440,240 1440,400" fill="#4f5a67" opacity="0.7"/>
+    <polygon points="0,400 200,320 350,380 500,340 650,360 800,330 950,370 1100,340 1250,380 1440,350 1440,400" fill="#3d4550" opacity="0.9"/>
+    <!-- Pine trees silhouette -->
+    <g fill="#2a3038" opacity="0.8">
+      <polygon points="60,380 70,340 80,380"/>
+      <polygon points="55,380 70,330 85,380"/>
+      <polygon points="100,380 110,350 120,380"/>
+      <polygon points="95,380 110,342 125,380"/>
+      <polygon points="1340,380 1350,345 1360,380"/>
+      <polygon points="1335,380 1350,336 1365,380"/>
+      <polygon points="1375,380 1385,355 1395,380"/>
+      <polygon points="1370,380 1385,347 1400,380"/>
+      <polygon points="1300,380 1312,352 1324,380"/>
+      <polygon points="1295,380 1312,343 1329,380"/>
+    </g>
+    <!-- Snow caps -->
+    <polygon points="520,100 545,140 495,140" fill="white" opacity="0.35"/>
+    <polygon points="700,80 722,115 678,115" fill="white" opacity="0.35"/>
+    <polygon points="880,50 905,90 855,90" fill="white" opacity="0.35"/>
+    <polygon points="1080,120 1102,155 1058,155" fill="white" opacity="0.3"/>
+    <polygon points="1300,90 1322,128 1278,128" fill="white" opacity="0.3"/>
+  </svg>
+
+  <div class="hero-content">
+    <p class="hero-subtitle">✦ British Columbia · April to September ✦</p>
+    <h1>Guide to <em>Liam & Ellie's</em></h1>
+    <div class="hero-script">Summer 2026</div>
+    <p class="hero-dates">April 1st — September 30th · Sea to Sky Country</p>
+    <div class="hero-divider"></div>
+    <div class="hero-nav">
+      <a href="#calendar" class="nav-btn">📅 Our Calendar</a>
+      <a href="#adventures" class="nav-btn">🏔️ Hike Menu</a>
+      <a href="#passes" class="nav-btn">🎟️ Passes & Permits</a>
+      <a href="#ideas" class="nav-btn">✨ Weekend Ideas</a>
+    </div>
+  </div>
+</div>
+
+<!-- CALENDAR SECTION -->
+<section id="calendar" class="calendar-section">
+  <div class="section-label">Our Planner</div>
+  <div class="section-title">The <em>Summer Calendar</em></div>
+  <div class="section-divider"></div>
+  <p class="section-intro">Click any day to add your adventures — hikes, dinners, camping nights & everything in between.</p>
+
+  <div class="tip-banner">
+    💡 <span><strong>Tip:</strong> Day-use passes for Garibaldi & Golden Ears open at <strong>7 am, two days in advance</strong> — mark those dates! Backcountry camping reservations open <strong>3 months before</strong> your trip date.</span>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:1rem;font-size:0.75rem;letter-spacing:0.08em;">
+    <span style="width:7px;height:7px;border-radius:50%;background:var(--moss-light);display:inline-block;animation:syncpulse 2s infinite"></span>
+    <span style="color:var(--text-muted)">Live shared calendar —</span>
+    <span id="syncStatus" style="color:var(--moss-pale);transition:opacity 1s;opacity:0.6">connecting…</span>
+  </div>
+  <style>@keyframes syncpulse{0%,100%{opacity:1}50%{opacity:0.35}}</style>
+
+  <div class="calendar-controls">
+    <div class="month-nav">
+      <button onclick="prevMonth()">‹</button>
+      <span id="monthLabel"></span>
+      <button onclick="nextMonth()">›</button>
+    </div>
+    <div class="category-legend" id="catLegend"></div>
+  </div>
+
+  <div class="calendar-grid" id="calGrid">
+    <div class="cal-header">Sun</div>
+    <div class="cal-header">Mon</div>
+    <div class="cal-header">Tue</div>
+    <div class="cal-header">Wed</div>
+    <div class="cal-header">Thu</div>
+    <div class="cal-header">Fri</div>
+    <div class="cal-header">Sat</div>
+  </div>
+</section>
+
+<!-- EVENT MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h3 id="modalDate"></h3>
+
+    <div id="modalEventList"></div>
+
+    <hr style="border-color: rgba(255,255,255,0.08); margin: 1rem 0;">
+    <div style="font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--stone); margin-bottom:0.8rem;">Add an Event</div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-top:1rem;">
+      <div>
+        <label style="margin-top:0">Start Date</label>
+        <input type="date" id="evtStartDate">
+      </div>
+      <div>
+        <label style="margin-top:0">End Date <span style="font-size:0.65rem;color:var(--text-muted);text-transform:none;letter-spacing:0">(optional)</span></label>
+        <input type="date" id="evtEndDate">
+      </div>
+    </div>
+
+    <label>Event Name</label>
+    <input type="text" id="evtName" placeholder="e.g. Garibaldi Lake Day Hike">
+
+    <label>Category</label>
+    <select id="evtCat">
+      <option value="hike">🥾 Day Hike</option>
+      <option value="camping">⛺ Camping</option>
+      <option value="weekend">🚗 Weekend Trip</option>
+      <option value="dinner">🍷 Dinner Plans</option>
+      <option value="concert">🎵 Concert / Event</option>
+      <option value="swim">🏊 Lake / Beach Day</option>
+      <option value="ski">⛷️ Ski / Snow Day</option>
+      <option value="other">🌿 Other</option>
+    </select>
+
+    <label>Notes (optional)</label>
+    <textarea id="evtNotes" placeholder="Parking pass needed? Reservation link? Packing list..."></textarea>
+
+    <div class="modal-btns">
+      <button class="btn-primary" onclick="saveEvent()">Add to Calendar</button>
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- HIKE MENU -->
+<div class="full-bleed" id="adventures">
+<section>
+  <div class="section-label">The Hike Menu</div>
+  <div class="section-title">Trails to <em>Explore</em></div>
+  <div class="section-divider"></div>
+  <p class="section-intro">A curated selection of the best routes in the Sea to Sky corridor — from easy lakeside wanders to epic ridge scrambles.</p>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterCards('all',this)">All Trails</button>
+    <button class="filter-btn" onclick="filterCards('vancouver',this)">Vancouver / North Shore</button>
+    <button class="filter-btn" onclick="filterCards('squamish',this)">Squamish / Chilliwack</button>
+    <button class="filter-btn" onclick="filterCards('whistler',this)">Whistler / Pemberton</button>
+    <button class="filter-btn" onclick="filterCards('overnight',this)">Overnight / Backpacking</button>
+  </div>
+
+  <div class="adventures-grid" id="hikeGrid"></div>
+</section>
+</div>
+
+<!-- PASSES & PERMITS -->
+<section id="passes">
+  <div class="section-label">Book These Now</div>
+  <div class="section-title">Passes <em>& Permits</em></div>
+  <div class="section-divider"></div>
+  <p class="section-intro">Essential booking links, deadlines & tips so nothing sells out before you get there.</p>
+
+  <div class="adventures-grid" id="passGrid"></div>
+</section>
+
+<!-- WEEKEND IDEAS -->
+<div class="full-bleed" id="ideas">
+<section>
+  <div class="section-label">Weekend Escapes</div>
+  <div class="section-title">Beyond the <em>Day Trip</em></div>
+  <div class="section-divider"></div>
+  <p class="section-intro">Bigger adventures to sprinkle through the season — plan these early.</p>
+  <div class="adventures-grid" id="ideasGrid"></div>
+</section>
+</div>
+
+<footer>
+  <div class="footer-script">Liam & Ellie ♡</div>
+  <p>Made with mountain air & a little too much excitement · BC 2026</p>
+  <br>
+  <p style="font-size:0.75rem; color:var(--slate-light); font-style:normal; letter-spacing:0.05em;">Calendar events save locally in your browser. Share the URL with your partner!</p>
+</footer>
+
+<script>
+// ─── CATEGORIES ───
+const CATS = {
+  hike:    { label: 'Day Hike',      color: '#8a9e78', bg: 'rgba(138,158,120,0.2)' },
+  camping: { label: 'Camping',       color: '#c9956a', bg: 'rgba(201,149,106,0.2)' },
+  weekend: { label: 'Weekend Trip',  color: '#7fa8c9', bg: 'rgba(127,168,201,0.2)' },
+  dinner:  { label: 'Dinner Plans',  color: '#c9a96e', bg: 'rgba(201,169,110,0.2)' },
+  concert: { label: 'Concert',       color: '#c97a7a', bg: 'rgba(201,122,122,0.2)' },
+  swim:    { label: 'Lake / Beach',  color: '#7ac9c9', bg: 'rgba(122,201,201,0.2)' },
+  ski:     { label: 'Ski Day',       color: '#a0a0cf', bg: 'rgba(160,160,207,0.2)' },
+  other:   { label: 'Other',         color: '#a8a09a', bg: 'rgba(168,160,154,0.2)' },
+};
+
+// ─── CALENDAR STATE ───
+const START_MONTH = 3; // April = 3 (0-indexed)
+const END_MONTH   = 8; // September = 8
+const YEAR = 2026;
+
+let currentMonth = START_MONTH;
+let events = {};
+
+// ─── FIREBASE CONFIG ───
+// Free Realtime Database — shared between Liam & Ellie
+const FB_URL = 'https://liam-ellie-summer-default-rtdb.firebaseio.com/events';
+
+async function loadEvents() {
+  try {
+    const res = await fetch(FB_URL + '.json');
+    const data = await res.json();
+    events = data || {};
+    renderCalendar();
+    showSyncStatus('✓ Synced', 'ok');
+  } catch(e) {
+    // fall back to localStorage if offline
+    events = JSON.parse(localStorage.getItem('liamEllie2026') || '{}');
+    renderCalendar();
+    showSyncStatus('Offline — saved locally', 'warn');
+  }
+}
+
+async function saveEvents() {
+  // always persist locally as backup
+  localStorage.setItem('liamEllie2026', JSON.stringify(events));
+  try {
+    await fetch(FB_URL + '.json', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(events)
+    });
+    showSyncStatus('✓ Saved & synced', 'ok');
+  } catch(e) {
+    showSyncStatus('Saved locally only', 'warn');
+  }
+}
+
+// Poll for remote changes every 30 seconds (lightweight live sync)
+setInterval(async () => {
+  try {
+    const res = await fetch(FB_URL + '.json');
+    const data = await res.json();
+    const remote = data || {};
+    if (JSON.stringify(remote) !== JSON.stringify(events)) {
+      events = remote;
+      renderCalendar();
+      showSyncStatus('✓ Updated from ' + (window._whoEdited || 'partner'), 'ok');
+    }
+  } catch(e) {}
+}, 30000);
+
+function showSyncStatus(msg, type) {
+  const el = document.getElementById('syncStatus');
+  if (!el) return;
+  el.textContent = msg;
+  el.style.color = type === 'ok' ? 'var(--moss-pale)' : 'var(--gold)';
+  el.style.opacity = '1';
+  setTimeout(() => { el.style.opacity = '0.4'; }, 3000);
+}
+
+function renderLegend() {
+  const el = document.getElementById('catLegend');
+  el.innerHTML = Object.entries(CATS).map(([k,v]) =>
+    `<span class="cat-pill" style="color:${v.color};background:${v.bg};border-color:${v.color}40">
+      <span class="cat-dot" style="background:${v.color}"></span>${v.label}
+    </span>`
+  ).join('');
+}
+
+function prevMonth() {
+  if (currentMonth > START_MONTH) { currentMonth--; renderCalendar(); }
+}
+function nextMonth() {
+  if (currentMonth < END_MONTH) { currentMonth++; renderCalendar(); }
+}
+
+function renderCalendar() {
+  const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('monthLabel').textContent = `${monthNames[currentMonth]} ${YEAR}`;
+
+  const grid = document.getElementById('calGrid');
+  // remove day cells only (keep headers)
+  const headers = Array.from(grid.querySelectorAll('.cal-header'));
+  grid.innerHTML = '';
+  headers.forEach(h => grid.appendChild(h));
+
+  const firstDay = new Date(YEAR, currentMonth, 1).getDay();
+  const daysInMonth = new Date(YEAR, currentMonth + 1, 0).getDate();
+  const today = new Date();
+
+  // empty cells
+  for (let i = 0; i < firstDay; i++) {
+    const el = document.createElement('div');
+    el.className = 'cal-day empty';
+    grid.appendChild(el);
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const el = document.createElement('div');
+    const key = `${YEAR}-${String(currentMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isToday = today.getFullYear()===YEAR && today.getMonth()===currentMonth && today.getDate()===d;
+    const isPast  = new Date(YEAR, currentMonth, d) < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    el.className = `cal-day${isToday?' today':''}${isPast?' past':''}`;
+    el.innerHTML = `<span class="day-num">${d}</span>`;
+
+    // events
+    const dayEvts = events[key] || [];
+    dayEvts.slice(0,3).forEach(ev => {
+      const cat = CATS[ev.cat] || CATS.other;
+      el.innerHTML += `<span class="event-chip" style="background:${cat.bg};color:${cat.color}">${ev.name}</span>`;
+    });
+    if (dayEvts.length > 3) {
+      el.innerHTML += `<span style="font-size:0.58rem;color:var(--text-muted)">+${dayEvts.length-3} more</span>`;
+    }
+
+    el.innerHTML += `<span class="add-icon">+</span>`;
+    el.addEventListener('click', () => openModal(key, d));
+    grid.appendChild(el);
+  }
+}
+
+// ─── MODAL ───
+let activeKey = '';
+
+function openModal(key, day) {
+  activeKey = key;
+  const monthNames = ['January','February','March','April','May','June','July','August','September'];
+  document.getElementById('modalDate').textContent =
+    `${monthNames[currentMonth]} ${day}, ${YEAR}`;
+  document.getElementById('evtName').value = '';
+  document.getElementById('evtNotes').value = '';
+  // Pre-fill start date from clicked day; clear end date
+  document.getElementById('evtStartDate').value = key;
+  document.getElementById('evtEndDate').value = '';
+  // Update modal title dynamically when dates change
+  document.getElementById('evtStartDate').onchange = updateModalTitle;
+  document.getElementById('evtEndDate').onchange   = updateModalTitle;
+  renderModalEvents();
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function updateModalTitle() {
+  const start = document.getElementById('evtStartDate').value;
+  const end   = document.getElementById('evtEndDate').value;
+  const monthNames = ['January','February','March','April','May','June','July','August','September'];
+  if (start) {
+    const [y,m,d] = start.split('-').map(Number);
+    let title = `${monthNames[m-1]} ${d}, ${y}`;
+    if (end && end > start) {
+      const [y2,m2,d2] = end.split('-').map(Number);
+      title += ` → ${monthNames[m2-1]} ${d2}, ${y2}`;
+    }
+    document.getElementById('modalDate').textContent = title;
+  }
+}
+
+function renderModalEvents() {
+  const list = document.getElementById('modalEventList');
+  const dayEvts = events[activeKey] || [];
+  if (!dayEvts.length) { list.innerHTML = ''; return; }
+  list.innerHTML = dayEvts.map((ev,i) => {
+    const cat = CATS[ev.cat] || CATS.other;
+    return `<div class="event-item">
+      <span class="cat-dot" style="background:${cat.color}"></span>
+      <span class="event-item-name">${ev.name}</span>
+      <span class="event-item-cat">${cat.label}</span>
+      <button class="event-delete" onclick="deleteEvent(${i})">✕</button>
+    </div>`;
+  }).join('');
+}
+
+function deleteEvent(idx) {
+  if (events[activeKey]) {
+    events[activeKey].splice(idx,1);
+    if (!events[activeKey].length) delete events[activeKey];
+    saveEvents();
+    renderModalEvents();
+    renderCalendar();
+  }
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+document.getElementById('modalOverlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+});
+
+function saveEvent() {
+  const name = document.getElementById('evtName').value.trim();
+  if (!name) return;
+  const cat      = document.getElementById('evtCat').value;
+  const notes    = document.getElementById('evtNotes').value.trim();
+  const startVal = document.getElementById('evtStartDate').value;
+  const endVal   = document.getElementById('evtEndDate').value;
+
+  // Build list of date keys to save to
+  const dateKeys = [];
+  if (startVal) {
+    const start = new Date(startVal + 'T12:00:00');
+    const end   = (endVal && endVal >= startVal) ? new Date(endVal + 'T12:00:00') : start;
+    for (let dt = new Date(start); dt <= end; dt.setDate(dt.getDate() + 1)) {
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth()+1).padStart(2,'0');
+      const d = String(dt.getDate()).padStart(2,'0');
+      dateKeys.push(`${y}-${m}-${d}`);
+    }
+  } else {
+    // fallback to activeKey if date fields somehow empty
+    dateKeys.push(activeKey);
+  }
+
+  dateKeys.forEach(key => {
+    if (!events[key]) events[key] = [];
+    events[key].push({ name, cat, notes });
+  });
+
+  saveEvents();
+  document.getElementById('evtName').value  = '';
+  document.getElementById('evtNotes').value = '';
+  // Reset end date but keep start date
+  document.getElementById('evtEndDate').value = '';
+  renderModalEvents();
+  renderCalendar();
+}
+
+// ─── HIKE DATA ───
+const HIKES = [
+  {
+    region: 'squamish', overnight: false,
+    title: 'Stawamus Chief',
+    emoji: '🧗', catColor: '#8a9e78',
+    area: 'Squamish',
+    distance: '3–10 km depending on peak',
+    difficulty: 'Moderate–Hard',
+    elevation: '600 m (First Peak)',
+    season: 'May–October',
+    permit: 'Day-use pass NOT required',
+    deadline: 'none',
+    deadlineType: 'open',
+    tip: 'No pass needed — just show up! Free parking off Highway 99. Iconic granite monolith with Howe Sound views.',
+    bookUrl: 'https://bcparks.ca/stawamus-chief-park/',
+    bookLabel: 'BC Parks Info',
+  },
+  {
+    region: 'squamish', overnight: false,
+    title: 'Garibaldi Lake / Panorama Ridge',
+    emoji: '🏔️', catColor: '#7fa8c9',
+    area: 'Garibaldi Provincial Park',
+    distance: '18 km return (Garibaldi Lake) · 30 km return (Panorama Ridge)',
+    difficulty: 'Moderate–Hard',
+    elevation: '820 m / 1580 m',
+    season: 'June–October',
+    permit: 'Day-use vehicle pass required (Rubble Creek trailhead) — Fri/Sat/Sun/Mon & holidays, mid-June to mid-October',
+    deadline: 'Book 2 days before at 7am',
+    deadlineType: 'soon',
+    tip: 'Free passes — release at 7 am exactly two days ahead. Try Tues–Thurs for easier booking. Taylor Meadows campground is a quieter base if overnight.',
+    bookUrl: 'https://reserve.bcparks.ca/dayuse/',
+    bookLabel: 'Book Day Pass',
+  },
+  {
+    region: 'squamish', overnight: false,
+    title: 'Elfin Lakes (Diamond Head)',
+    emoji: '❄️', catColor: '#a0a0cf',
+    area: 'Garibaldi Park, Squamish',
+    distance: '22 km return',
+    difficulty: 'Moderate',
+    elevation: '600 m',
+    season: 'Year-round; best June–Sept',
+    permit: 'Day-use pass required — Fri/Sat/Sun/Mon & holidays from mid-June',
+    deadline: 'Book 2 days before at 7am',
+    deadlineType: 'soon',
+    tip: 'The Diamond Head trailhead has 50–100 spots. Less busy than Rubble Creek. Stunning meadows and an historic shelter at the lakes.',
+    bookUrl: 'https://reserve.bcparks.ca/dayuse/',
+    bookLabel: 'Book Day Pass',
+  },
+  {
+    region: 'whistler', overnight: false,
+    title: 'Joffre Lakes',
+    emoji: '💎', catColor: '#7ac9c9',
+    area: 'Joffre Lakes Park, Pemberton',
+    distance: '10 km return',
+    difficulty: 'Moderate',
+    elevation: '370 m',
+    season: 'May–October (check closures)',
+    permit: 'Individual trail pass required per adult (May–Oct). Each person needs one.',
+    deadline: 'Book 2 days before at 7am · Passes often gone in minutes',
+    deadlineType: 'urgent',
+    tip: 'Park limit is 500 visitors/day — passes disappear instantly on weekends. Go mid-week. August = most turquoise water. Cultural closures possible in June and September — check park advisories.',
+    bookUrl: 'https://reserve.bcparks.ca/dayuse/',
+    bookLabel: 'Book Trail Pass',
+  },
+  {
+    region: 'whistler', overnight: false,
+    title: 'Wedgemount Lake',
+    emoji: '🗻', catColor: '#c9956a',
+    area: 'Garibaldi Park, Whistler North',
+    distance: '13 km return',
+    difficulty: 'Hard',
+    elevation: '1160 m',
+    season: 'July–September',
+    permit: 'No day-use pass required at Wedgemount trailhead!',
+    deadline: 'No pass required — just go',
+    deadlineType: 'open',
+    tip: 'The only major Garibaldi access that needs no pass! Rough but 2WD accessible gravel road. Stunning glacial lake. Allow 7 hours.',
+    bookUrl: 'https://bcparks.ca/garibaldi-park/',
+    bookLabel: 'BC Parks Info',
+  },
+  {
+    region: 'vancouver', overnight: false,
+    title: 'Golden Ears Peak',
+    emoji: '🌄', catColor: '#8a9e78',
+    area: 'Golden Ears Park, Maple Ridge',
+    distance: '24 km return',
+    difficulty: 'Hard',
+    elevation: '1200 m',
+    season: 'June–October',
+    permit: 'Day-use vehicle pass required — Fri/Sat/Sun/Mon & holidays, mid-May to Sept 1',
+    deadline: 'Book 2 days before at 7am',
+    deadlineType: 'soon',
+    tip: 'One of the best summit hikes near Vancouver. Vehicle pass covers everyone in the car (max 12 people). Start early for summit views.',
+    bookUrl: 'https://reserve.bcparks.ca/dayuse/',
+    bookLabel: 'Book Day Pass',
+  },
+  {
+    region: 'vancouver', overnight: false,
+    title: 'Howe Sound Crest Trail',
+    emoji: '🌊', catColor: '#c9a96e',
+    area: 'Cypress Provincial Park',
+    distance: '29 km one-way (or day sections)',
+    difficulty: 'Hard',
+    elevation: '1650 m total',
+    season: 'July–September',
+    permit: 'No pass required at Cypress in summer',
+    deadline: 'No pass needed — just go',
+    deadlineType: 'open',
+    tip: 'No day pass required at Cypress in summer — one of the best deals in the Lower Mainland. Do the Bowen Lookout section as a shorter day hike.',
+    bookUrl: 'https://bcparks.ca/cypress-provincial-park/',
+    bookLabel: 'BC Parks Info',
+  },
+  {
+    region: 'squamish', overnight: false,
+    title: 'Sea to Summit Trail',
+    emoji: '🚡', catColor: '#a0a0cf',
+    area: 'Squamish / Sea to Sky Gondola',
+    distance: '7.5 km each way (or take gondola)',
+    difficulty: 'Moderate',
+    elevation: '885 m',
+    season: 'May–October',
+    permit: 'Gondola ticket if riding up ($); hiking up is free',
+    deadline: 'No park pass required',
+    deadlineType: 'open',
+    tip: 'Hike up, gondola down (or both ways for the purists). The summit has a suspension bridge and sweeping Howe Sound views. ',
+    bookUrl: 'https://seatoskygondola.com/',
+    bookLabel: 'Gondola Tickets',
+  },
+  {
+    region: 'squamish', overnight: true,
+    title: 'Garibaldi Backcountry Camping',
+    emoji: '⛺', catColor: '#c9956a',
+    area: 'Garibaldi Park',
+    distance: 'Various',
+    difficulty: 'Moderate–Hard',
+    elevation: 'Varies by route',
+    season: 'Late June–September',
+    permit: 'Reservation required — 3 months ahead rolling window',
+    deadline: 'Book 3 months before your trip date at 7am',
+    deadlineType: 'urgent',
+    tip: 'Rolling window = a July trip opens booking in April. 9 campgrounds: Garibaldi Lake, Taylor Meadows, Helm Creek, Wedgemount Lake, and more. Set a calendar reminder!',
+    bookUrl: 'https://camping.bcparks.ca/',
+    bookLabel: 'Reserve Camping',
+  },
+  {
+    region: 'whistler', overnight: true,
+    title: 'Joffre Lakes Backcountry Camp',
+    emoji: '🌌', catColor: '#7ac9c9',
+    area: 'Joffre Lakes Park',
+    distance: '9 km to upper lake',
+    difficulty: 'Hard',
+    elevation: '660 m',
+    season: 'June–September',
+    permit: 'Required — only 26 tent pads, extremely competitive',
+    deadline: '3 months before at 7am — sells out in minutes',
+    deadlineType: 'urgent',
+    tip: 'No campfires allowed. 26 tent pads total — this is one of BC\'s hardest reservations to get. Use Campnab or Schnerp to watch for cancellations. Worth it for the glacier lake views.',
+    bookUrl: 'https://camping.bcparks.ca/',
+    bookLabel: 'Reserve Camping',
+  },
+  {
+    region: 'squamish', overnight: false,
+    title: 'Cheakamus Lake',
+    emoji: '🌿', catColor: '#8a9e78',
+    area: 'Garibaldi Park, near Whistler',
+    distance: '7 km return',
+    difficulty: 'Easy–Moderate',
+    elevation: 'Minimal',
+    season: 'May–October',
+    permit: 'Day pass required every day June 13–Sept 1, then Fri/Sat/Sun/Mon until Oct 13. AM or PM slot.',
+    deadline: 'Book 2 days before at 7am',
+    deadlineType: 'soon',
+    tip: 'Beautiful old-growth cedar and hemlock forest trail to a turquoise lake. Great for a more relaxed day. AM pass valid 7am–1pm; PM pass valid 1pm+.',
+    bookUrl: 'https://reserve.bcparks.ca/dayuse/',
+    bookLabel: 'Book Day Pass',
+  },
+  {
+    region: 'squamish', overnight: false,
+    title: 'Brandywine Falls',
+    emoji: '💧', catColor: '#7fa8c9',
+    area: 'Brandywine Falls Park, Squamish',
+    distance: '1.5–7 km options',
+    difficulty: 'Easy',
+    elevation: 'Minimal',
+    season: 'Year-round',
+    permit: 'No day-use pass required',
+    deadline: 'Just show up',
+    deadlineType: 'open',
+    tip: 'A gorgeous 70m waterfall viewable in just 10 minutes from the trailhead. Extend the hike to Function Junction or the caldera rim. Perfect for a lazy Sunday.',
+    bookUrl: 'https://bcparks.ca/brandywine-falls-park/',
+    bookLabel: 'BC Parks Info',
+  },
+];
+
+// ─── PASSES DATA ───
+const PASSES = [
+  {
+    title: 'BC Parks Day-Use Passes',
+    emoji: '🎫', catColor: '#c9a96e',
+    subtitle: 'Garibaldi · Golden Ears · Joffre Lakes',
+    desc: 'Free passes that unlock access to BC\'s most popular parks. Required on peak days — release at 7 am exactly 2 days before your visit.',
+    deadlineType: 'soon',
+    deadlineTxt: '⏰ Book at 7:00 AM sharp, 2 days ahead',
+    status: 'Available — rolling 2-day window, not yet sold out',
+    tips: [
+      'Have everyone in your group try at 7am to increase odds',
+      'Desktop browser works better than mobile',
+      'Cancel ASAP if plans change so others can grab the pass',
+    ],
+    url: 'https://reserve.bcparks.ca/dayuse/',
+    btnLabel: 'Book Day Pass',
+  },
+  {
+    title: 'Garibaldi Backcountry Reservations',
+    emoji: '🏕️', catColor: '#c9956a',
+    subtitle: '9 campgrounds · Garibaldi Lake · Elfin Lakes · Wedgemount',
+    desc: 'Reservations are required for all overnight stays in Garibaldi Park. The rolling window opens 3 months before your arrival date.',
+    deadlineType: 'urgent',
+    deadlineTxt: '🔥 Opens 3 months ahead of trip date at 7am PT',
+    status: 'Summer dates now available — book ASAP',
+    tips: [
+      'July 4th weekend trip? Book opens April 4 — TODAY',
+      'Mid-week dates are easier to secure than weekends',
+      'Try Taylor Meadows as a backup to Garibaldi Lake',
+      'Use Campnab to alert you to cancellations',
+    ],
+    url: 'https://camping.bcparks.ca/',
+    btnLabel: 'Reserve Campsite',
+  },
+  {
+    title: 'Joffre Lakes Camping Reservation',
+    emoji: '💎', catColor: '#7ac9c9',
+    subtitle: 'Upper Joffre Lake · 26 tent pads only',
+    desc: 'Only 26 tent pads at the upper lake. This is one of BC\'s most coveted backcountry reservations — it fills in minutes.',
+    deadlineType: 'urgent',
+    deadlineTxt: '🔥 3 months rolling · Sells out in minutes at 7am',
+    status: 'Summer dates available — extremely competitive',
+    tips: [
+      'No campfires allowed — bring a stove',
+      'Dogs are not allowed in the park',
+      'Even with a camping reservation, parking is not guaranteed — arrive early',
+      'Check park advisories for cultural closures (often June & September)',
+    ],
+    url: 'https://camping.bcparks.ca/',
+    btnLabel: 'Reserve Camping',
+  },
+  {
+    title: 'Parks Canada Discovery Pass',
+    emoji: '🍁', catColor: '#8a9e78',
+    subtitle: 'All Parks Canada sites · Manning included',
+    desc: 'Annual pass for all Parks Canada locations — great if you plan more than a couple of visits. Note: FREE entry applies June 19–Sept 7, 2026 for all via the Canada Strong Pass.',
+    deadlineType: 'open',
+    deadlineTxt: '✅ Canada Strong Pass: FREE entry June 19–Sept 7, 2026',
+    status: 'FREE admission at all Parks Canada sites this summer!',
+    tips: [
+      'No need to buy a Discovery Pass for the Canada Strong Pass window',
+      'Save the pass money for camping fees which are not covered',
+      'This applies to Pacific Rim, Revelstoke, Yoho, and more',
+    ],
+    url: 'https://parks.canada.ca/voyage-travel/admission',
+    btnLabel: 'Parks Canada Info',
+  },
+  {
+    title: 'BC Parks Frontcountry Camping',
+    emoji: '🚗', catColor: '#7fa8c9',
+    subtitle: 'Manning · Cultus Lake · Alice Lake · others',
+    desc: 'Drive-in campsite reservations now open on a 3-month rolling window (changed from 4 months for 2026). Book early for summer weekends.',
+    deadlineType: 'soon',
+    deadlineTxt: '📅 Opens 3 months ahead (new for 2026)',
+    status: 'Open — summer weekends booking fast',
+    tips: [
+      'New for 2026: reservations open 3 months ahead (previously 4)',
+      'Alice Lake near Squamish is perfect for a family-style weekend',
+      'E.C. Manning Park has great backcountry too (Frosty Creek, Buckhorn)',
+    ],
+    url: 'https://camping.bcparks.ca/',
+    btnLabel: 'Browse Campsites',
+  },
+  {
+    title: 'Tenquille Lake Cabin',
+    emoji: '🏠', catColor: '#c9a96e',
+    subtitle: 'Pemberton · Cabin + campsites · Opens midnight, 60 days ahead',
+    desc: 'A magical sub-alpine lake cabin near Pemberton with stunning views and optional peak scrambles. Reservations open at midnight, 60 days before.',
+    deadlineType: 'soon',
+    deadlineTxt: '📅 Opens midnight, 60 days before your trip',
+    status: 'Available — book at midnight on your open date',
+    tips: [
+      'Required July 1–October 31; first-come outside those dates',
+      '$25/tent/night; up to 2 tents per site',
+      'Fishing and non-technical peak scrambles nearby',
+    ],
+    url: 'https://pembertonwildlife.com/',
+    btnLabel: 'Pemberton Wildlife Assoc.',
+  },
+];
+
+// ─── WEEKEND IDEAS ───
+const IDEAS = [
+  {
+    title: 'Tofino & Pacific Rim',
+    emoji: '🌊', catColor: '#7fa8c9',
+    area: '5–6 hr drive from Vancouver',
+    desc: 'The iconic BC coast escape — old-growth rainforest, surfing at Chesterman Beach, whale watching and the best fish tacos you\'ll find.',
+    bestTime: 'June–September',
+    deadlineType: 'soon',
+    deadlineTxt: 'Book accommodation 3–6 months ahead',
+    tip: 'Canada Strong Pass means FREE entry to Pacific Rim National Park June 19–Sept 7! Book hotels early — Tofino fills up fast.',
+    bookUrl: 'https://www.tourismtofino.com/',
+    bookLabel: 'Plan Tofino Trip',
+  },
+  {
+    title: 'Okanagan Wine Weekend',
+    emoji: '🍷', catColor: '#c97a7a',
+    area: 'Kelowna / Penticton · 4–5 hr drive',
+    desc: 'Sun-soaked vineyards, lake swimming, and world-class wine. The Okanagan in summer is pure magic — book your tasting rooms.',
+    bestTime: 'July–September (harvest season = September)',
+    deadlineType: 'ok',
+    deadlineTxt: 'Book tasting rooms 2–3 weeks ahead in peak season',
+    tip: 'Naramata Bench and Oliver wine routes are gorgeous. Rent a bike between wineries. Lake Okanagan is warm enough to swim by July.',
+    bookUrl: 'https://www.winecountry.ca/',
+    bookLabel: 'BC Wine Country',
+  },
+  {
+    title: 'Whistler Village Weekend',
+    emoji: '🏔️', catColor: '#7fa8c9',
+    area: 'Whistler · 2 hr from Vancouver',
+    desc: 'Summer Whistler is underrated — mountain biking, hiking the Peak to Peak area, Valley Trail walks, and great restaurants in the village.',
+    bestTime: 'July–September',
+    deadlineType: 'open',
+    deadlineTxt: 'Accommodation books up on long weekends — plan ahead',
+    tip: 'Whistler Blackcomb has summer sightseeing lifts. Hike the Musical Bumps or Lost Lake. Rainbow and Helm Creek are epic nearby day hikes with no pass required.',
+    bookUrl: 'https://www.whistler.com/',
+    bookLabel: 'Whistler Tourism',
+  },
+  {
+    title: 'Salt Spring Island',
+    emoji: '🌸', catColor: '#c9a96e',
+    area: 'Gulf Islands · Ferry from Tsawwassen',
+    desc: 'Artisan markets, lavender farms, kayaking around the Gulf Islands, and the famous Saturday farmers market in Ganges.',
+    bestTime: 'May–September',
+    deadlineType: 'soon',
+    deadlineTxt: 'Book BC Ferries ahead — summer weekends sell out',
+    tip: 'Book the Tsawwassen–Swartz Bay ferry through BC Ferries. Rent bikes on the island. The Saturday market is unmissable.',
+    bookUrl: 'https://www.bcferries.com/',
+    bookLabel: 'BC Ferries',
+  },
+  {
+    title: 'Manning Park Camping',
+    emoji: '🌲', catColor: '#8a9e78',
+    area: 'E.C. Manning Park · 2.5 hr from Vancouver',
+    desc: 'Sub-alpine meadows bursting with wildflowers in July-August, great backcountry routes, and one of BC\'s most beloved provincial parks.',
+    bestTime: 'June–September',
+    deadlineType: 'ok',
+    deadlineTxt: 'Book 3 months ahead for frontcountry sites',
+    tip: 'Heather Trail in late July/August is one of BC\'s best wildflower hikes. Lightning Lake for a relaxed swim and canoe. Buckhorn backcountry requires reservations.',
+    bookUrl: 'https://camping.bcparks.ca/',
+    bookLabel: 'Reserve Camping',
+  },
+  {
+    title: 'Revelstoke & Mt. Revelstoke NP',
+    emoji: '⛰️', catColor: '#c9956a',
+    area: 'Revelstoke · 6.5 hr from Vancouver',
+    desc: 'A charming mountain town with incredible hiking — subalpine meadows at Eva Lake, the Meadows in the Sky Parkway, and excellent breweries downtown.',
+    bestTime: 'July–September',
+    deadlineType: 'open',
+    deadlineTxt: 'FREE Parks Canada entry June 19–Sept 7 (Canada Strong Pass)',
+    tip: 'FREE national park entry this summer! Eva & Jade Lakes hike is stunning. Book the Illecillewaet campground for a classic Rogers Pass experience.',
+    bookUrl: 'https://parks.canada.ca/pn-np/bc/revelstoke',
+    bookLabel: 'Parks Canada',
+  },
+];
+
+// ─── RENDER CARDS ───
+function deadlineBadge(type, txt) {
+  const cls = { urgent:'deadline-urgent', soon:'deadline-soon', ok:'deadline-ok', open:'deadline-open' };
+  return `<div class="deadline-badge ${cls[type]||'deadline-open'}">${txt}</div>`;
+}
+
+function renderHikeCard(h) {
+  const tipsList = h.tips ? h.tips.map(t=>`<div class="detail-row"><span class="detail-val">• ${t}</span></div>`).join('') : '';
+  return `
+  <div class="adventure-card" data-region="${h.region}" data-overnight="${h.overnight}">
+    <div class="card-header">
+      <div class="card-icon" style="background:${h.catColor}22;color:${h.catColor}">${h.emoji}</div>
+      <div>
+        <div class="card-title">${h.title}</div>
+        <div class="card-meta">${h.area}</div>
+      </div>
+    </div>
+    <div class="card-body">
+      ${deadlineBadge(h.deadlineType, h.deadline === 'none' ? '✅ No pass required' : h.deadline === 'No pass required — just go' || h.deadline === 'No pass needed — just go' || h.deadline === 'Just show up' ? '✅ '+h.deadline : h.deadline)}
+      <div class="card-details">
+        <div class="detail-row"><span class="detail-label">Distance</span><span class="detail-val">${h.distance}</span></div>
+        <div class="detail-row"><span class="detail-label">Elevation</span><span class="detail-val">${h.elevation}</span></div>
+        <div class="detail-row"><span class="detail-label">Difficulty</span><span class="detail-val">${h.difficulty}</span></div>
+        <div class="detail-row"><span class="detail-label">Best For</span><span class="detail-val">${h.season}</span></div>
+        <div class="detail-row"><span class="detail-label">Pass</span><span class="detail-val">${h.permit}</span></div>
+      </div>
+      <div class="card-desc">${h.tip}</div>
+      <a href="${h.bookUrl}" target="_blank" class="card-link">↗ ${h.bookLabel}</a>
+    </div>
+  </div>`;
+}
+
+function renderPassCard(p) {
+  const tipsHtml = p.tips.map(t => `<div class="detail-row"><span class="detail-val">• ${t}</span></div>`).join('');
+  return `
+  <div class="adventure-card">
+    <div class="card-header">
+      <div class="card-icon" style="background:${p.catColor}22;color:${p.catColor}">${p.emoji}</div>
+      <div>
+        <div class="card-title">${p.title}</div>
+        <div class="card-meta">${p.subtitle}</div>
+      </div>
+    </div>
+    <div class="card-body">
+      ${deadlineBadge(p.deadlineType, p.deadlineTxt)}
+      <div class="card-desc">${p.desc}</div>
+      <div class="card-details">
+        <div class="detail-row"><span class="detail-label">Status</span><span class="detail-val">${p.status}</span></div>
+        ${tipsHtml}
+      </div>
+      <br>
+      <a href="${p.url}" target="_blank" class="card-link">↗ ${p.btnLabel}</a>
+    </div>
+  </div>`;
+}
+
+function renderIdeaCard(i) {
+  return `
+  <div class="adventure-card">
+    <div class="card-header">
+      <div class="card-icon" style="background:${i.catColor}22;color:${i.catColor}">${i.emoji}</div>
+      <div>
+        <div class="card-title">${i.title}</div>
+        <div class="card-meta">${i.area}</div>
+      </div>
+    </div>
+    <div class="card-body">
+      ${deadlineBadge(i.deadlineType, i.deadlineTxt)}
+      <div class="card-desc">${i.desc}</div>
+      <div class="card-details">
+        <div class="detail-row"><span class="detail-label">Best time</span><span class="detail-val">${i.bestTime}</span></div>
+        <div class="detail-row"><span class="detail-val">💡 ${i.tip}</span></div>
+      </div>
+      <br>
+      <a href="${i.bookUrl}" target="_blank" class="card-link">↗ ${i.bookLabel}</a>
+    </div>
+  </div>`;
+}
+
+function filterCards(region, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#hikeGrid .adventure-card').forEach(card => {
+    if (region === 'all') { card.style.display = ''; return; }
+    if (region === 'overnight') {
+      card.style.display = card.dataset.overnight === 'true' ? '' : 'none';
+    } else {
+      card.style.display = card.dataset.region === region ? '' : 'none';
+    }
+  });
+}
+
+// ─── INIT ───
+document.getElementById('hikeGrid').innerHTML = HIKES.map(renderHikeCard).join('');
+document.getElementById('passGrid').innerHTML = PASSES.map(renderPassCard).join('');
+document.getElementById('ideasGrid').innerHTML = IDEAS.map(renderIdeaCard).join('');
+
+renderLegend();
+renderCalendar(); // render with empty events first (fast)
+loadEvents();     // then fetch from Firebase and re-render
+</script>
+</body>
+</html>
